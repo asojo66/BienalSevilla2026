@@ -170,7 +170,8 @@ class Bienal(Slide):
         # -----------------------------------------------
         
         # banner = Text("XL Bienal de la RSEF").scale(1.1).to_edge(UP, buff = 0.5)
-        banner = ImageMobject("./assets/lody.jpg").scale_to_fit_height(1).to_edge(UP, buff = 0.3)
+        # banner = ImageMobject("./assets/lody.jpg").scale_to_fit_height(1).to_edge(UP, buff = 0.3)
+        banner = ImageMobject("./assets/mufens.png").scale_to_fit_height(2).to_edge(UP, buff = 0.3)
         title = VGroup(
             Text(r"Does The Stroboscopic Lindbladian Exist?"),
             Text(r"An Analytical Approach")
