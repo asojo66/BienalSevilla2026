@@ -530,21 +530,38 @@ class Bienal(Slide):
 
         lindbladian = MathTex(r"\mathcal{G}_\text{eff} \overset{?}{=} \mathcal{L}[\rho]", 
                               r"=", 
-                              r"-\frac{i}{\hbar}[H,\rho]", 
+                              r"-\frac{i}{\hbar}[",r"H",r",\rho]", 
                               r"+",
                               r"\sum_{k=1}^{d^2-1}",r"K_{\alpha,\beta}",
                               r"\left(L_\alpha\rho L_\beta^\dagger - \frac{1}{2}\{L_\beta^\dagger L_\alpha, \rho\} \right)", tex_template=texTemplate).scale(0.8)
         lindbladian.next_to(title_problem, DOWN, buff = 0.5)
 
-        surrect1 = SurroundingRectangle(lindbladian[2], color = red_color, buff = 0.1)
-        surrect2 = SurroundingRectangle(lindbladian[4:], color = blue_color, buff = 0.1)
+        surrect1 = SurroundingRectangle(lindbladian[2:5], color = red_color, buff = 0.1)
+        surrect2 = SurroundingRectangle(lindbladian[6:], color = blue_color, buff = 0.1)
 
-        text1 = Tex(r"A linear map $\mathcal{G}: L(\mathcal{H}) \rightarrow L(\mathcal{H})$ is Lindbladian iff:").next_to(lindbladian, DOWN, buff = 0.5)
+        text1 = Tex(r"A linear map $\mathcal{G}: L(\mathcal{H}) \rightarrow L(\mathcal{H})$ is Lindbladian iff $\mathcal{G}$:").next_to(lindbladian, DOWN, buff = 0.5)
+        tp_condition = Tex(r"Generates trace preserving (TP) maps").scale(0.8)
+        hermitian_positive_conditions = VGroup(
+            MathTex(r"H = H^\dagger").scale(0.8),
+            MathTex(r"K \ge 0").scale(0.8),
+        ).arrange(DOWN, buff = 0.35)
+        conditions_brace = Brace(hermitian_positive_conditions, direction = LEFT, color = black_color)
+        conditions_label = VGroup(
+            Tex(r"Is Conditionally Completely Positive"),
+            Tex(r"Is Hermiticity Preserving"),
+        ).arrange(DOWN, buff = 0.45).scale(0.8).next_to(conditions_brace, LEFT, buff = 0.15, aligned_edge = ORIGIN)
+        hermitian_positive_layout = VGroup(
+            conditions_label,
+            conditions_brace,
+            hermitian_positive_conditions,
+        ).arrange(RIGHT, buff = 0.3)
         conditions = VGroup(
-            Tex(r"$\mathcal{G}$ is Hermiticity preserving (HP)"), MathTex(r"\Longleftrightarrow"), MathTex(r"\mathcal{G}[X^\dagger] = (\mathcal{G}[X])^\dagger"),
-            Tex(r"$\mathcal{G}$ generates trace preserving (TP) maps"), MathTex(r"\Longleftrightarrow"), MathTex(r"\mathcal{G}^*[I] = 0"),
-            Tex(r"$\mathcal{G}$ is Conditionally Completely Positive (CCP)"), MathTex(r"\Longleftrightarrow"), MathTex(r"K \ge 0")
-        ).arrange_in_grid(3,3, buff = 0.35).next_to(text1, DOWN, buff = 0.5).scale(0.8)
+            tp_condition,
+            hermitian_positive_layout,
+        ).arrange(DOWN, buff = 0.35, aligned_edge = ORIGIN).next_to(
+            text1, DOWN, buff = 0.5
+        )
+        conditions.move_to([text1.get_center()[0], conditions.get_center()[1], 0])
 
         refs1 = VGroup(
             Tex(r"\textbf{[Wolf08]}: M. M. Wolf et al., Phys. Rev. Lett. 101, 150402 (2008)"),
@@ -562,18 +579,19 @@ class Bienal(Slide):
         self.next_slide()
         self.play(FadeOut(surrect2), Write(text1), Write(refs1))
         self.next_slide()
-        self.play(Write(conditions[0:3]))
-        self.next_slide()
-        self.play(Write(conditions[3:6]))
-        self.next_slide()
-        self.play(Write(conditions[6:]))
+        self.play(Write(conditions[0]))
         self.next_slide()
         self.play(
-            lindbladian[5].animate.set_color(red_color),
-            conditions[-1][-1].animate.set_color(red_color)
+            Write(hermitian_positive_conditions),
+            Create(conditions_brace),
+            Write(conditions_label),
         )
-        Ko = lindbladian[5].copy()
-        self.play(Succession(Ko.animate.move_to(conditions[-1][-1]), FadeOut(Ko)))
+        self.next_slide()
+        self.play(
+            hermitian_positive_conditions[0].animate.set_color(red_color),
+            hermitian_positive_conditions[1].animate.set_color(blue_color),
+            lindbladian[3].animate.set_color(red_color), lindbladian[7].animate.set_color(blue_color)
+        )
 
         self.next_slide()
         self.fadeout_all()
@@ -711,7 +729,7 @@ class Bienal(Slide):
         title_problem = Title(r'Our approach: Analytical study of simple systems')
         title_problem.underline.color = black_color
 
-        text11 = MathTex(r"H(t) = f(t)\alpha \sigma_z\qquad L = \sqrt{\gamma}\sigma_x").scale(0.8).next_to(title_problem, DOWN, buff = 0.5)
+        text11 = MathTex(r"H(t) = f(t)E\sigma_z\qquad L = \sqrt{\gamma}\sigma_x").scale(0.8).next_to(title_problem, DOWN, buff = 0.5)
 
         stepg = delta_graph(4, 3)
         axes, x_label, y_label, jump, \
